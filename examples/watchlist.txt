@@ -1,0 +1,19 @@
+# Exit Radar example watchlist (max 20 symbols, one per line).
+# BTC and ETH as anchors; the rest sat within 5 ranks of a rank-band edge (#100, #500, #1,000)
+# in the first live run (2026-12-09T11:32Z), where a few ranks of movement changes the exit-rate cell.
+BTC
+ETH
+TIA
+SEI
+FF
+SPX
+TRUMP
+NOT
+IDOL
+SNT
+MASK   # two coins share this symbol: the best-ranked one is used
+OGY
+CP
+ELA
+HMSTR
+DOLO

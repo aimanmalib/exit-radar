@@ -2,7 +2,12 @@
   "cmc": {
     "base": "https://pro-api.coinmarketcap.com",
     "endpoint": "/v1/cryptocurrency/listings/latest",
-    "params": {"start": 1, "limit": 1000, "convert": "USD", "sort": "market_cap"},
+    "params": {
+      "start": 1,
+      "limit": 1000,
+      "convert": "USD",
+      "sort": "market_cap"
+    },
     "key_env": "CMC_API_KEY",
     "key_header": "X-CMC_PRO_API_KEY",
     "timeout_seconds": 30,
@@ -17,10 +22,22 @@
     "timeout_seconds": 30,
     "max_bytes": 5000000
   },
-  "http": {"user_agent": "exit-radar/0.1 (+https://github.com/aimanmalib/exit-radar)"},
-  "watch": {"max_symbols": 20, "file": "watchlist.txt"},
-  "alert": {"min_rise_pp": 0},
-  "paths": {"out": "out", "state": "state", "cache": "~/.cache/exit-radar"},
+  "http": {
+    "user_agent": "exit-radar/0.1 (+https://github.com/aimanmalib/exit-radar)"
+  },
+  "watch": {
+    "max_symbols": 20,
+    "file": "watchlist.txt"
+  },
+  "alert": {
+    "min_rise_pp": 0
+  },
+  "paths": {
+    "out": "out",
+    "state": "state",
+    "cache": "~/.cache/exit-radar",
+    "state_file": "last-run.json"
+  },
   "lang": "en",
   "env": {
     "out": "EXIT_RADAR_OUT",
@@ -29,5 +46,15 @@
     "lang": "EXIT_RADAR_LANG",
     "cmc_base": "EXIT_RADAR_CMC_BASE",
     "aktuari_base": "EXIT_RADAR_AKTUARI_BASE"
+  },
+  "report": {
+    "near_edge_ranks": 5,
+    "rate_steps_pct": [
+      2,
+      8,
+      15,
+      25
+    ],
+    "csv_name": "report.csv"
   }
 }

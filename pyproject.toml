@@ -10,4 +10,4 @@ license = { text = "MIT" }
 exit-radar = "exit_radar.__main__:main"
 
 [tool.setuptools.package-data]
-exit_radar = ["config.json", "locales/*.json"]
+exit_radar = ["config.json", "locales/*.json", "templates/*.html"]
