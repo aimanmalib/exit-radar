@@ -1,0 +1,17 @@
+{
+  "cli": {
+    "description": "One live CoinMarketCap listings call, scored against historical 12-month exit rates by rank band and age.",
+    "no_key": "No CoinMarketCap key: set {env} in the environment, or replay a recorded run with --offline DIR. No network call was made.",
+    "cmc_http": "CoinMarketCap answered HTTP {code}{detail}. The receipt is in {receipt}.",
+    "cmc_unreachable": "CoinMarketCap could not be reached ({error}). No receipt was written.",
+    "cmc_bad_body": "CoinMarketCap answered HTTP 200 but the body was not a listings response.",
+    "aktuari_unreachable": "The published exit-rate table could not be read ({error}) and there is no cached copy.",
+    "offline_missing": "--offline {dir}: {file} is missing.",
+    "watch_too_many": "The watchlist has {n} symbols; the limit is {max}.",
+    "receipt": "Receipt: {method} {url} -> HTTP {code}, {credits} credits, sha256 {sha}",
+    "replayed": "Replayed recording from {dir} (no network call to CoinMarketCap).",
+    "wrote": "Wrote {rows} rows to {out}",
+    "too_few": "too few",
+    "not_ranked": "not yet in a monthly ranking"
+  }
+}

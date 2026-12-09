@@ -1,7 +1,13 @@
 [project]
 name = "exit-radar"
-version = "0.0.0"
+version = "0.1.0.dev0"
 description = "Live CoinMarketCap listings scored against historical 12-month exit rates by rank band and age (stdlib only)"
 requires-python = ">=3.10"
 dependencies = []
 license = { text = "MIT" }
+
+[project.scripts]
+exit-radar = "exit_radar.__main__:main"
+
+[tool.setuptools.package-data]
+exit_radar = ["config.json", "locales/*.json"]

@@ -1,0 +1,33 @@
+{
+  "cmc": {
+    "base": "https://pro-api.coinmarketcap.com",
+    "endpoint": "/v1/cryptocurrency/listings/latest",
+    "params": {"start": 1, "limit": 1000, "convert": "USD", "sort": "market_cap"},
+    "key_env": "CMC_API_KEY",
+    "key_header": "X-CMC_PRO_API_KEY",
+    "timeout_seconds": 30,
+    "max_bytes": 20000000,
+    "listings_per_credit": 200
+  },
+  "aktuari": {
+    "base": "https://aktuari.sasateguh.com",
+    "page": "/aset/",
+    "client_data_class": "client-data",
+    "page_ttl_hours": 24,
+    "timeout_seconds": 30,
+    "max_bytes": 5000000
+  },
+  "http": {"user_agent": "exit-radar/0.1 (+https://github.com/aimanmalib/exit-radar)"},
+  "watch": {"max_symbols": 20, "file": "watchlist.txt"},
+  "alert": {"min_rise_pp": 0},
+  "paths": {"out": "out", "state": "state", "cache": "~/.cache/exit-radar"},
+  "lang": "en",
+  "env": {
+    "out": "EXIT_RADAR_OUT",
+    "state": "EXIT_RADAR_STATE",
+    "cache": "EXIT_RADAR_CACHE",
+    "lang": "EXIT_RADAR_LANG",
+    "cmc_base": "EXIT_RADAR_CMC_BASE",
+    "aktuari_base": "EXIT_RADAR_AKTUARI_BASE"
+  }
+}

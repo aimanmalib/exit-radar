@@ -1,0 +1,17 @@
+{
+  "cli": {
+    "description": "Satu panggilan hidup senarai CoinMarketCap, dinilai dengan kadar keluar 12 bulan sejarah ikut jalur rank dan umur.",
+    "no_key": "Tiada kunci CoinMarketCap: tetapkan {env} dalam persekitaran, atau main semula larian yang dirakam dengan --offline DIR. Tiada panggilan rangkaian dibuat.",
+    "cmc_http": "CoinMarketCap menjawab HTTP {code}{detail}. Resit ada di {receipt}.",
+    "cmc_unreachable": "CoinMarketCap tidak dapat dicapai ({error}). Tiada resit ditulis.",
+    "cmc_bad_body": "CoinMarketCap menjawab HTTP 200 tetapi isinya bukan respons senarai.",
+    "aktuari_unreachable": "Jadual kadar keluar yang diterbitkan tidak dapat dibaca ({error}) dan tiada salinan cache.",
+    "offline_missing": "--offline {dir}: {file} tiada.",
+    "watch_too_many": "Senarai pantau ada {n} simbol; hadnya {max}.",
+    "receipt": "Resit: {method} {url} -> HTTP {code}, {credits} kredit, sha256 {sha}",
+    "replayed": "Rakaman dimainkan semula dari {dir} (tiada panggilan rangkaian ke CoinMarketCap).",
+    "wrote": "{rows} baris ditulis ke {out}",
+    "too_few": "terlalu sedikit",
+    "not_ranked": "belum dalam ranking bulanan"
+  }
+}

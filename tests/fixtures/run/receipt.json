@@ -1,0 +1,13 @@
+{
+  "mode": "fixture",
+  "note": "made-up test fixture, not a real CoinMarketCap response",
+  "method": "GET",
+  "url": "https://pro-api.coinmarketcap.com/v1/cryptocurrency/listings/latest?start=1&limit=1000&convert=USD&sort=market_cap",
+  "curl": "curl -sS -H \"X-CMC_PRO_API_KEY: $CMC_API_KEY\" -H 'Accept: application/json' 'https://pro-api.coinmarketcap.com/v1/cryptocurrency/listings/latest?start=1&limit=1000&convert=USD&sort=market_cap'",
+  "http_status": 200,
+  "credit_count": 5,
+  "status_timestamp": "2026-12-09T12:00:00.000Z",
+  "sha256": "bd65563dce7d4752a8bbaf6429820e489ec4b67deaa1c678cb703c02a5f593e1",
+  "bytes": 7987,
+  "rows": 8
+}
