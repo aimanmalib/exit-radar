@@ -1,0 +1,7 @@
+[project]
+name = "exit-radar"
+version = "0.0.0"
+description = "Live CoinMarketCap listings scored against historical 12-month exit rates by rank band and age (stdlib only)"
+requires-python = ">=3.10"
+dependencies = []
+license = { text = "MIT" }
