@@ -1,0 +1,15 @@
+{
+ "_nota": "Narration (vp suara). sari = on-screen caption, baca = text read aloud. Every number traces to examples/ (live run 2), docs/receipts/ or the published Aktuari table quoted in README.md.",
+ "baris": [
+  {"id": "hook", "sari": "A coin slips from rank 98 to 104. Most traders read that as noise.", "baca": "A coin slips from rank ninety-eight to one hundred and four. Most traders read that as noise."},
+  {"id": "history", "sari": "History disagrees. Ranked #1–100 for 12 to 23 months: 1.3% left the ranking within a year. Just past #100: 9.6%.", "baca": "History disagrees. Of coins ranked one to one hundred, twelve to twenty-three months into their ranking, one point three percent left the ranking within a year. Just past rank one hundred, it was nine point six percent."},
+  {"id": "intro", "sari": "Exit Radar: a Python command-line tool built on one CoinMarketCap call.", "baca": "Exit Radar is a small Python command-line tool, built on one CoinMarketCap call."},
+  {"id": "run", "sari": "One listings/latest request returns the top 1,000 coins with rank, price, 7-day change and volume, for 4 credits.", "baca": "One listings latest request returns the top one thousand coins, with rank, price, seven-day change and volume, for four credits."},
+  {"id": "join", "sari": "Each coin gets the share of coins at the same rank band and age that left the ranking within 12 months.", "baca": "Each coin gets its base rate: the share of coins at the same rank band and age that left the ranking within twelve months."},
+  {"id": "report", "sari": "The report sorts by that rate, filters by band, and counts ranks to the next band. Official Trump sat at #99.", "baca": "The report sorts by that rate, filters by band, and counts how many ranks each coin is from a different rate. Official Trump sat at rank ninety-nine, two ranks from the line."},
+  {"id": "alerts", "sari": "Between two real runs, Elastos left the top 1,000: one alert. --fail-on-alert exits with code 3.", "baca": "Keep a watchlist of up to twenty coins. Between our two real runs, Elastos left the top one thousand, so it raised one alert. With fail on alert, the exit code is three, ready for a scheduled job."},
+  {"id": "receipt", "sari": "Every run keeps a receipt: HTTP 200, credit count, SHA-256 of the exact bytes. The key never touches disk.", "baca": "Every run keeps a receipt: HTTP two hundred, the credit count, and a SHA two fifty-six of the exact bytes. The key stays in the environment, never on disk."},
+  {"id": "praise", "sari": "The CoinMarketCap API gave us 1,000 clean rows in 737 milliseconds. That made this tool possible.", "baca": "The CoinMarketCap API gave us a thousand clean rows in seven hundred and thirty-seven milliseconds. That is what made this tool possible."},
+  {"id": "close", "sari": "Exit Radar. Base rates, not advice. github.com/aimanmalib/exit-radar", "baca": "Exit Radar. Base rates, not advice. It's open source on GitHub."}
+ ]
+}

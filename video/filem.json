@@ -1,0 +1,11 @@
+{
+ "_nota": "Exit Radar video settings (code reads, this file holds): visual tokens (same as report.html), gaps between narration lines, report captures, output names. Timings are computed from the real voice durations by video/alat/rakit.py.",
+ "gaya": {"bg": "#f6f7f9", "surface": "#fff", "ink": "#14171c", "muted": "#5b6472", "line": "#e2e5ea", "accent": "#1f5eff",
+          "down": "#b42318", "term": "#14171c", "term-ink": "#e6e9ef", "term-cmd": "#8fb2ff",
+          "font": "system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif",
+          "mono": "ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace"},
+ "jarak": {"mula": 0.4, "antara": 0.35, "ekor": 1.6},
+ "tempoh_had": [60, 90],
+ "tangkap": {"viewport": [1300, 756], "dsf": 2, "tanda": ["#f-edge", "#f-w"], "tatal_ke": "#count", "urut": "rate", "terbalik": false},
+ "keluar": {"mentah": "work/mentah.mp4", "srt": "work/demo.srt", "fps": 30, "crf": 20}
+}
