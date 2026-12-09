@@ -5,14 +5,15 @@
 <p align="center"><img src="https://img.shields.io/badge/licence-MIT-12261F" alt="Licence: MIT"> <img src="https://img.shields.io/badge/python-3.10%2B%20stdlib%20only-12261F" alt="Python 3.10+, standard library only"> <img src="https://img.shields.io/badge/CoinMarketCap-listings%2Flatest-E8A23A" alt="CoinMarketCap listings/latest"></p>
 
 <p align="center"><b>Today's CoinMarketCap rank, next to the base rate behind it.</b> · <i>Rank CoinMarketCap hari ini, di sebelah kadar asasnya.</i><br>
-<a href="#try-it-in-60-seconds">Try it</a> · <a href="#evidence-of-a-real-call">Evidence of a real call</a> · <a href="examples/">Example output</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+<a href="#try-it-in-60-seconds">Try it</a> · <a href="#evidence-of-a-real-call">Evidence of a real call</a> · <a href="examples/">Demo output from a real run</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-Exit Radar makes one live CoinMarketCap call for the top 1,000 coins and puts each coin next to its base rate: how often
-coins at the same rank band and ranking age dropped out of the ranking within 12 months, and how many ranks it is from a band
-with a different rate. Base rates, not a forecast or advice.
+Exit Radar makes one live CoinMarketCap call for the top 1,000 coins. Each coin gets its base rate: the share of coins at
+the same rank band and age that left the ranking within 12 months.
 
 ![Exit Radar report: watchlist cards with each coin's 12-month exit rate, ranks to the next band, and one alert](docs/img/report-desktop.png)
+
+It also shows how many ranks each coin is from a band with a different rate. Base rates, not a forecast or advice.
 
 **Track:** Markets and Trading Tools · Python 3.10+, standard library only, no dependencies · MIT
 

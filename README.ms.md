@@ -5,11 +5,12 @@
 <p align="center"><b>Rank CoinMarketCap hari ini, di sebelah kadar asasnya.</b><br>
 <a href="README.md">English</a> · Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-Exit Radar membuat satu panggilan hidup CoinMarketCap untuk 1,000 syiling teratas dan meletakkan setiap syiling di sebelah
-kadar asasnya: berapa kerap syiling pada jalur rank dan umur ranking yang sama keluar dari ranking dalam 12 bulan, dan berapa
-rank lagi ia dari jalur yang kadarnya berbeza. Kadar asas, bukan ramalan atau nasihat.
+Exit Radar membuat satu panggilan hidup CoinMarketCap untuk 1,000 syiling teratas. Setiap syiling mendapat kadar asasnya:
+bahagian syiling pada jalur rank dan umur yang sama yang keluar dari ranking dalam 12 bulan.
 
 ![Laporan Exit Radar: kad senarai pantau dengan kadar keluar 12 bulan setiap syiling, rank ke jalur seterusnya, dan satu amaran](docs/img/report-iphone.png)
+
+Ia juga menunjukkan berapa rank lagi setiap syiling dari jalur yang kadarnya berbeza. Kadar asas, bukan ramalan atau nasihat.
 
 **Trek:** Markets and Trading Tools · Python 3.10+, pustaka piawai sahaja, tiada kebergantungan · MIT
 
