@@ -116,7 +116,7 @@ def main(argv=None, environ=None, stdout=None, stderr=None):
     if not a.offline:
         rec = out / "recording"
         (rec / "aktuari").mkdir(parents=True, exist_ok=True)
-        (rec / "listings.json").write_bytes(raw)  # exact bytes received: sha256 in the receipt matches this file
+        cmc.write_recording(rec, raw, body)  # listings.json.gz = exact bytes (receipt sha256); listings.json = excerpt
         _write_json(rec / "receipt.json", receipt)
         src.record(rec / "aktuari", life)
     say(t.get("cli.receipt", method=receipt.get("method", "GET"), url=receipt.get("url", ""),

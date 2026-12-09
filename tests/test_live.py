@@ -1,9 +1,11 @@
 """Live path against a local http.server (no real network): key handling, receipt, errors, cache, recording."""
 
+import gzip
 import hashlib
 import json
 import unittest
 
+from exit_radar import cmc
 from tests.helpers import FIX, KEY, Fake, TempDirCase, run_cli
 
 
@@ -42,7 +44,7 @@ class TestLive(TempDirCase, unittest.TestCase):
         self.assertEqual((r["http_status"], r["credit_count"], r["rows"], r["mode"]), (200, 5, 8, "live"))
         self.assertIn("$CMC_API_KEY", r["curl"])
         self.assertIn("listings/latest", r["url"])
-        self.assertEqual((self.tmp / "out" / "recording" / "listings.json").read_bytes(), served)
+        self.assertEqual(gzip.decompress((self.tmp / "out" / "recording" / "listings.json.gz").read_bytes()), served)
 
     def test_no_key_makes_no_connection(self):
         with Fake() as fake:
@@ -104,6 +106,34 @@ class TestLive(TempDirCase, unittest.TestCase):
         self.assertEqual((self.tmp / "replay" / "report.csv").read_text(encoding="utf-8"), live_csv)
         r = json.loads((self.tmp / "replay" / "receipt.json").read_text(encoding="utf-8"))
         self.assertTrue(r["sha256_matches"])
+
+    def test_recording_keeps_exact_bytes_gzipped_and_a_readable_excerpt(self):
+        with Fake() as fake:
+            self.assertEqual(run_cli([], self.live_env(fake))[0], 0)
+        rec = self.tmp / "out" / "recording"
+        receipt = json.loads((self.tmp / "out" / "receipt.json").read_text(encoding="utf-8"))
+        raw = gzip.decompress((rec / "listings.json.gz").read_bytes())
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), receipt["sha256"])
+        ex = json.loads((rec / "listings.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(ex["data"]), receipt["rows"])
+        live_csv = (self.tmp / "out" / "report.csv").read_text(encoding="utf-8")
+        # Excerpt alone still replays to the same report, but is honestly marked as not the received bytes.
+        (rec / "listings.json.gz").unlink()
+        rc, _, err = run_cli(["--offline", str(rec), "--out", str(self.tmp / "ex")], self.env())
+        self.assertEqual(rc, 0, err)
+        self.assertEqual((self.tmp / "ex" / "report.csv").read_text(encoding="utf-8"), live_csv)
+        r = json.loads((self.tmp / "ex" / "receipt.json").read_text(encoding="utf-8"))
+        self.assertFalse(r["sha256_matches"])
+        self.assertEqual(r["replayed_file"], "listings.json")
+
+    def test_excerpt_drops_platform_contract_addresses(self):
+        body = {"status": {"credit_count": 4}, "data": [{
+            "id": 825, "name": "Tether USDt", "symbol": "USDT", "cmc_rank": 3, "tags": ["stablecoin"],
+            "platform": {"id": 1027, "token_address": "0x" + "ab" * 20},
+            "quote": {"USD": {"price": 1.0, "percent_change_7d": 0.01, "volume_24h": 5.0, "market_cap": 9.0, "tvl": None}}}]}
+        ex = cmc.excerpt(body)
+        self.assertNotIn("token_address", json.dumps(ex))
+        self.assertEqual(cmc.rows(ex), cmc.rows(body))
 
 
 if __name__ == "__main__":

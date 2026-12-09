@@ -1,0 +1,18 @@
+[
+  {
+    "symbol": "ELA",
+    "cmc_id": 2492,
+    "from_cell": "501-1000 x 48+",
+    "from_rate_pct": 6.1,
+    "rank_before": 998,
+    "age_before": 106,
+    "run_before": "2026-12-09T11:32:53.789Z",
+    "run_now": "2026-12-09T12:41:07.265Z",
+    "to_cell": "1001-2500 x 48+",
+    "to_rate_pct": 16.0,
+    "rate_is_lower_bound": true,
+    "rank_now": null,
+    "age_now": 106,
+    "kind": "left_top_1000"
+  }
+]

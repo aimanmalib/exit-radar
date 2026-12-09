@@ -1,0 +1,21 @@
+{
+  "mode": "live",
+  "method": "GET",
+  "url": "https://pro-api.coinmarketcap.com/v1/cryptocurrency/listings/latest?start=1&limit=1000&convert=USD&sort=market_cap",
+  "curl": "curl -sS -H \"X-CMC_PRO_API_KEY: $CMC_API_KEY\" -H 'Accept: application/json' 'https://pro-api.coinmarketcap.com/v1/cryptocurrency/listings/latest?start=1&limit=1000&convert=USD&sort=market_cap'",
+  "http_status": 200,
+  "credit_count": 4,
+  "status_timestamp": "2026-12-09T12:41:07.265Z",
+  "error_code": 0,
+  "elapsed_ms": 737,
+  "sha256": "801974eb2533a073e7833551249fb836e1f0fdcfcba8abae590dfb5c927fe0a0",
+  "bytes": 1339052,
+  "rows": 1000,
+  "called_at": "2026-12-09T12:41:07Z",
+  "error_message": null,
+  "aktuari": {
+    "page": "https://aktuari.sasateguh.com/aset/",
+    "published": "2026-12-08",
+    "stale_cache": false
+  }
+}

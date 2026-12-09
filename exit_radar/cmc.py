@@ -4,6 +4,7 @@ The key is read from the environment variable named in config (cmc.key_env) and 
 It never appears in the receipt, the report or any message: the receipt's curl line names the variable, not its value.
 """
 
+import gzip
 import hashlib
 import json
 import urllib.parse
@@ -74,9 +75,36 @@ def fetch(cfg, key):
     return raw, body, receipt
 
 
+# Fields of each listings row that the report reads; the readable excerpt keeps only these (docs/decisions/0003).
+EXCERPT_FIELDS = ("id", "name", "symbol", "slug", "cmc_rank", "date_added", "last_updated")
+EXCERPT_QUOTE = ("price", "volume_24h", "percent_change_24h", "percent_change_7d", "market_cap", "last_updated")
+
+
+def excerpt(body):
+    """Readable copy of a response: status + the fields Exit Radar uses (no platform/contract addresses)."""
+    data = []
+    for d in body.get("data") or []:
+        row = {k: d.get(k) for k in EXCERPT_FIELDS if k in d}
+        q = ((d.get("quote") or {}).get("USD")) or {}
+        row["quote"] = {"USD": {k: q.get(k) for k in EXCERPT_QUOTE if k in q}}
+        data.append(row)
+    return {"status": body.get("status"), "data": data}
+
+
+def write_recording(folder, raw, body):
+    """listings.json.gz = exact bytes received (sha256 in the receipt matches after gunzip); listings.json = excerpt."""
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "listings.json.gz").write_bytes(gzip.compress(raw, 9, mtime=0))
+    (folder / "listings.json").write_text(json.dumps(excerpt(body), ensure_ascii=False, separators=(",", ":")),
+                                         encoding="utf-8")
+
+
 def replay(folder, cfg=None):
-    """Recorded run: folder/listings.json (raw bytes as received) + optional folder/receipt.json."""
-    raw = (folder / "listings.json").read_bytes()
+    """Recorded run: folder/listings.json.gz (exact bytes as received) or, failing that, folder/listings.json,
+    + optional folder/receipt.json. sha256_matches is only true for the exact bytes."""
+    gz = folder / "listings.json.gz"
+    source = gz if gz.exists() else folder / "listings.json"
+    raw = gzip.decompress(gz.read_bytes()) if gz.exists() else source.read_bytes()
     body = _parse(raw)
     if not isinstance((body or {}).get("data"), list):
         raise CmcError("bad_body")
@@ -86,6 +114,7 @@ def replay(folder, cfg=None):
     receipt.update({
         "mode": "replayed",
         "replayed_from": str(folder),
+        "replayed_file": source.name,
         "sha256_recomputed": sha,
         "sha256_matches": receipt.get("sha256") == sha if receipt.get("sha256") else None,
     })
