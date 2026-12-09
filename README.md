@@ -66,7 +66,7 @@ for Malay messages.
 | Required item | Where |
 |---|---|
 | Public GitHub repository | this repository |
-| Working demo | `--offline examples/offline` above runs without a key; `examples/` is the output of a real run; the video is linked from the submission page |
+| Working demo | `--offline examples/offline` above runs without a key; `examples/` is the output of a real run; [87-second demo video](https://youtu.be/S6-Ka4ekGi8) |
 | X post with the submission link, the video and #BuildwithCMC | its URL is in the submission form |
 | CoinMarketCap endpoint named | [CoinMarketCap endpoint used](#coinmarketcap-endpoint-used) |
 | Evidence of a real API call, code and response | [Evidence of a real call](#evidence-of-a-real-call) |
