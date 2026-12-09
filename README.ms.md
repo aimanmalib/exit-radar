@@ -14,6 +14,8 @@ Ia juga menunjukkan berapa rank lagi setiap syiling dari jalur yang kadarnya ber
 
 **Trek:** Markets and Trading Tools · Python 3.10+, pustaka piawai sahaja, tiada kebergantungan · MIT
 
+**Video demo (87 saat):** [youtu.be/S6-Ka4ekGi8](https://youtu.be/S6-Ka4ekGi8)
+
 ## Kenapa
 
 Pedagang melihat syiling turun dari rank 98 ke 104 dan menganggapnya bunyi. Sejarah berkata lain. Daripada syiling #1 hingga
