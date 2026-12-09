@@ -1,10 +1,16 @@
 [project]
 name = "exit-radar"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Live CoinMarketCap listings scored against historical 12-month exit rates by rank band and age (stdlib only)"
 requires-python = ">=3.10"
 dependencies = []
 license = { text = "MIT" }
+readme = "README.md"
+
+[project.urls]
+Homepage = "https://github.com/aimanmalib/exit-radar"
+Source = "https://github.com/aimanmalib/exit-radar"
+Changelog = "https://github.com/aimanmalib/exit-radar/blob/main/CHANGELOG.md"
 
 [project.scripts]
 exit-radar = "exit_radar.__main__:main"
